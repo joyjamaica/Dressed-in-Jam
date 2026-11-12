@@ -32,6 +32,8 @@
                         <th>Product ID</th>
                         <th>Product Name</th>
                         <th>Quantity</th>
+                        <th>Price</th>
+                        <th>Total Amount</th>
                         <th>Image</th>
                     </tr>
                 </thead>
@@ -46,6 +48,7 @@
                                 d.prod_id,
                                 d.pqty,
                                 p.prod_name,
+                                p.price,
                                 p.image
                               FROM purchase_master AS m
                               INNER JOIN purchase_details AS d
@@ -63,14 +66,19 @@
 
                     if (mysqli_num_rows($result) == 0) {
                         echo "<tr>
-                                <td colspan='6' class='text-center'>
+                                <td colspan='8' class='text-center'>
                                     You have no purchases yet.
                                 </td>
                               </tr>";
                     }
 
-                    while ($row = mysqli_fetch_assoc($result)) {
+                    // Initialize grand total accumulator
+                    $grand_total = 0;
 
+                    while ($row = mysqli_fetch_assoc($result)) {
+                        $total_amount = $row['pqty'] * $row['price'];
+                        // Add each row's total amount to the grand total
+                        $grand_total += $total_amount;
                     ?>
 
                     <tr class="text-center">
@@ -85,6 +93,10 @@
 
                         <td><?php echo $row['pqty']; ?></td>
 
+                        <td>₱<?php echo number_format($row['price'], 2); ?></td>
+
+                        <td><strong>₱<?php echo number_format($total_amount, 2); ?></strong></td>
+
                         <td>
                             <img src="images/<?php echo $row['image']; ?>"
                                  width="70" height="70"
@@ -98,6 +110,18 @@
                     ?>
 
                 </tbody>
+
+                <?php if (mysqli_num_rows($result) > 0) { ?>
+                <!-- Grand Total Footer Row -->
+                <tfoot class="table-light">
+                    <tr>
+                        <td colspan="6" class="text-end fw-bold">Total of All Purchases:</td>
+                        <td colspan="2" class="text-center fw-bold text-success fs-5">
+                            ₱<?php echo number_format($grand_total, 2); ?>
+                        </td>
+                    </tr>
+                </tfoot>
+                <?php } ?>
 
             </table>
 
