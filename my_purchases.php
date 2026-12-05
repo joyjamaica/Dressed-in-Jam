@@ -35,6 +35,7 @@
                         <th>Price</th>
                         <th>Total Amount</th>
                         <th>Image</th>
+                        <th>Purchase Status</th>
                     </tr>
                 </thead>
 
@@ -47,6 +48,7 @@
                                 m.pdate,
                                 d.prod_id,
                                 d.pqty,
+                                d.purchase_status,
                                 p.prod_name,
                                 p.price,
                                 p.image
@@ -66,7 +68,7 @@
 
                     if (mysqli_num_rows($result) == 0) {
                         echo "<tr>
-                                <td colspan='8' class='text-center'>
+                                <td colspan='9' class='text-center'>
                                     You have no purchases yet.
                                 </td>
                               </tr>";
@@ -103,6 +105,8 @@
                                  style="object-fit: contain;">
                         </td>
 
+                        <td><?php echo htmlspecialchars($row['purchase_status'], ENT_QUOTES, 'UTF-8'); ?></td>
+
                     </tr>
 
                     <?php
@@ -115,7 +119,7 @@
                 <!-- Grand Total Footer Row -->
                 <tfoot class="table-light">
                     <tr>
-                        <td colspan="6" class="text-end fw-bold">Total of All Purchases:</td>
+                        <td colspan="7" class="text-end fw-bold">Total of All Purchases:</td>
                         <td colspan="2" class="text-center fw-bold text-success fs-5">
                             ₱<?php echo number_format($grand_total, 2); ?>
                         </td>

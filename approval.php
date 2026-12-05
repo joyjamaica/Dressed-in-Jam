@@ -1,4 +1,12 @@
 <?php
+    session_start();
+
+    if (!isset($_SESSION['logged-in']) || $_SESSION['logged-in'] !== true
+        || !isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
+        http_response_code(403);
+        exit('Access denied.');
+    }
+
     include('dbcon.php');
 
     if(isset($_GET['id'])){

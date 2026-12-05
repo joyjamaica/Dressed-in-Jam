@@ -128,7 +128,11 @@ CREATE TABLE `purchase_details` (
   `p_id` int(12) NOT NULL,
   `purchase_id` int(12) NOT NULL,
   `prod_id` int(10) NOT NULL,
-  `pqty` int(10) NOT NULL
+  `pqty` int(10) NOT NULL,
+  `payment_method` varchar(50) NOT NULL DEFAULT '',
+  `payment_proof` varchar(255) NOT NULL DEFAULT '',
+  `payment_status` varchar(100) NOT NULL DEFAULT 'Pending',
+  `purchase_status` varchar(30) NOT NULL DEFAULT 'Pending'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --

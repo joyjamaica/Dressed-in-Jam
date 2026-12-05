@@ -22,6 +22,14 @@ body {
     font-family: 'Playfair Display', serif;
 }
 
+.sidebar-brand {
+    color: var(--text-dark);
+    font-size: clamp(0.9rem, 1.05vw, 1.15rem);
+    font-weight: 600;
+    letter-spacing: 0.025em;
+    white-space: nowrap;
+}
+
 .title-primary {
     color: var(--text-dark);
     font-weight: 600;
