@@ -8,7 +8,12 @@ if (isset($_POST['register_btn'])) {
     $l_name = mysqli_real_escape_string($connection, $_POST['l_name']);
     $mi = mysqli_real_escape_string($connection, $_POST['mi']);
     $email = mysqli_real_escape_string($connection, $_POST['email']);
-    $role = mysqli_real_escape_string($connection, $_POST['role']);
+    $requested_role = isset($_POST['role']) ? $_POST['role'] : '';
+    if (!in_array($requested_role, ['customer', 'owner'], true)) {
+        http_response_code(400);
+        exit('Invalid account role.');
+    }
+    $role = mysqli_real_escape_string($connection, $requested_role);
     $username = mysqli_real_escape_string($connection, $_POST['username']);
     $password = mysqli_real_escape_string($connection, $_POST['password']);
     $status = "denied";

@@ -2,7 +2,7 @@
 
 <div class="col-lg-2 col-md-3 bg-white text-dark min-vh-100 p-3">
 <div class="position-sticky top-0 vh-100 p-3 overflow-y-auto">
-            <h4 class="text-center mb-4  text-muted ">
+            <h4 class="text-center mb-4 font-serif sidebar-brand">
                 Jam's Apparel
             </h4>
 
@@ -54,7 +54,14 @@
                 if($_SESSION['role'] == 'admin'){?>
                 <li class="nav-item mb-2">
                     <a href="customer_list.php" class="nav-link text-dark">
-                        🛒 User List
+                            <i class="bi bi-people-fill me-2"></i>
+                             User List
+                    </a>
+                </li>
+                <li class="nav-item mb-2">
+                    <a href="manage_purchases.php" class="nav-link text-dark">
+                        <i class="bi bi-receipt me-2"></i>
+                        Manage Purchases
                     </a>
                 </li>
                 <?php
