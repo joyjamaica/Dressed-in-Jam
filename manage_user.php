@@ -39,7 +39,9 @@
 
     <tbody>
         <?php
-        $query = "SELECT * FROM customer_table WHERE status != 'Approved' OR status IS NULL OR status = ''";        
+        $query = "SELECT * FROM customer_table
+                  WHERE (status != 'Approved' OR status IS NULL OR status = '')
+                    AND (status IS NULL OR status <> 'Suspended')";
         $result = mysqli_query($connection, $query);
         
         if(!$result){

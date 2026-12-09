@@ -18,7 +18,7 @@ if (isset($_POST['update_btn'])) {
     if (!$result) {
         die("Update failed! ");
     } else {
-       header("Location: customer_list.php");
+       header("Location: user_list.php");
         exit();
           }
     

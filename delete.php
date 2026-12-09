@@ -10,7 +10,7 @@ if (isset($_GET['id'])) {
     if (!$result) {
         die("Delete failed! " . mysqli_error($connection));
     } else {
-        header("Location: customer_list.php");
+        header("Location: user_list.php");
         exit();
     }
 }

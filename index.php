@@ -49,8 +49,15 @@
 
             $row = mysqli_fetch_assoc($result);
 
-            // Check if account is approved
-            if($row['status'] != 'Approved'){
+            if($row['status'] === 'Suspended'){
+
+                echo "<script>
+                        alert('Your account is suspended. Please contact the administrator.');
+                        window.location.href = 'index.php';
+                      </script>";
+                exit();
+
+            } elseif($row['status'] != 'Approved'){
 
                 echo "<script>
                         alert('Your account is waiting for admin approval.');

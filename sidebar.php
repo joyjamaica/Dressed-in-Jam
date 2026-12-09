@@ -53,7 +53,7 @@
                 <?php
                 if($_SESSION['role'] == 'admin'){?>
                 <li class="nav-item mb-2">
-                    <a href="customer_list.php" class="nav-link text-dark">
+                    <a href="user_list.php" class="nav-link text-dark">
                             <i class="bi bi-people-fill me-2"></i>
                              User List
                     </a>
